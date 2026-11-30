@@ -306,6 +306,32 @@ details.toc .chat{margin-top:4px}
 .seg button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font:inherit;font-size:14px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);font-weight:700}
 </style>
+<style>
+.ticket{background-image:none!important;background:var(--paper)!important}.ticket::before,.ticket::after{display:none!important}
+.apphd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.apphd h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.apphd span{color:var(--muted);font-size:14px}.apphd span b{color:var(--ink);font-size:18px}
+.tabs button svg{margin-bottom:2px}
+.tochint{margin:-8px 0 0;color:var(--muted);font-size:13px}
+.tocpart{display:flex;flex-direction:column;gap:8px}
+.tocpart h3{margin:6px 0 2px;font-size:14px;color:var(--muted);font-weight:700}
+details.toc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0}
+details.toc>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+details.toc>summary::-webkit-details-marker{display:none}
+details.toc .wk{flex:none;width:44px;font-size:13px;font-weight:700;color:var(--muted)}
+details.toc .tt{flex:1;min-width:0;display:flex;flex-direction:column}
+details.toc .tt b{font-size:15px}details.toc .tt small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.toc .stt{flex:none;font-size:12px;color:var(--muted)}
+details.toc.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+details.toc.now .wk,details.toc.now .stt{color:var(--accent);font-weight:700}
+details.toc.done .stt{color:var(--accent)}
+details.toc.lock .tt b{color:var(--muted);font-weight:600}
+details.toc[open]{padding-bottom:14px}details.toc[open]>*:not(summary){margin-left:16px;margin-right:16px}
+details.toc .chat{margin-top:4px}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font:inherit;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);font-weight:700}
+</style>
 </head>
 <body>
 <main class="wrap" id="app"></main>
@@ -1662,14 +1688,16 @@ const LANG={code:'zh',name:'중국어',speech:'zh-CN',voicePref:/^zh[-_]CN/i,voi
   ranks:[[0,'여행 초보'],[30,'관광객'],[100,'단골 손님'],[200,'동네 주민'],[300,'라오펑유'],[364,'중국통']],
   souv:['와이탄 엽서','샤오룽바오 자석','판다 인형','버블티 컵 홀더','훠궈 앞치마','룽징차','베이징 오리 열쇠고리','만리장성 엽서','병마용 미니어처','산수화 책갈피','홍등 장식','붉은 매듭','비단 부채','젓가락 세트','이름 도장','차 주전자','경극 가면 자석','판다 배지','월병','탕후루 스티커','보이차','비단 손수건','마작 열쇠고리','붓','먹','복(福) 스티커'],
   partOf:i=>'p-'+PART_ZH[ORDER[i]],partName:w=>PNAME[PART_ZH[ORDER[w]]],
-  legend:'<span class="lg p-b">기초회화</span><span class="lg p-g">관광객 안내</span><span class="lg p-t">여행회화</span><span class="lg p-f">마무리</span>',
+  legend:'<span class="lg p-b">기초회화</span><span class="lg p-t">여행회화</span><span class="lg p-g">관광객 안내</span><span class="lg p-f">마무리</span>',
   howto:'<div><b>한자어로 외우기</b> 중국어 낱말의 상당수는 한국 한자어와 같은 뿌리예요. 낱말 뜻에 함께 적힌 한자음(예: 学习 = 學習 학습)을 연결하면 훨씬 빨리 외워져요.</div><div><b>소리는 첫날 한 번</b> 성조와 소리 규칙은 DAY 1에 한 화면으로 보고, 이후엔 매일 음성을 따라 하며 익혀요. 한자는 하루 1~2자씩 대화 속에 스며들어요.</div><div><b>한글 발음은 참고용</b> 성조가 표시된 병음과 음성을 기준으로 따라 하세요.</div>'};
 const RAW=ZH_OLD.concat(ZH_NEW).map((s,k)=>({t:s.t,who:s.who,ctx:s.ctx,notes:NOTES_ZH[k]||[],L:s.L.map(x=>({sp:x[0],t:x[1],py:x[2],ko:x[3]})),V:s.V.map(v=>({t:v[0],py:v[1],ko:v[2],base:v[3]}))}));
 RAW[0].who='중국인';RAW[0].ctx='처음 만난 중국인과 인사를 나눈다.';
 const PERS=PERS_ZH,PNOTE=PNOTE_ZH;
 const PERSONAL_IDX=36;
-const ORDER_A=[36,0,44,40,46,39,13,45,50,49,42,48,32,33,34,35,37,38,41,43,1,5,4,3,2,9,10,6,7,8,21,25,11,28,12,22,23,20,24,27,29,30,26,17,15,14,16,31,18,19,47,51];
-const ORDER_B=ORDER_A.slice(0,12).concat(ORDER_A.slice(20,50),ORDER_A.slice(12,20),[47,51]);
+const ORDER_OLD=[36,0,44,40,46,39,13,45,50,49,42,48,32,33,34,35,37,38,41,43,1,5,4,3,2,9,10,6,7,8,21,25,11,28,12,22,23,20,24,27,29,30,26,17,15,14,16,31,18,19,47,51];
+/* 순서: 기초회화(12주) → 여행회화(30주) → 관광객 안내(8주) → 마무리(2주) */
+const ORDER_A=ORDER_OLD.slice(0,12).concat(ORDER_OLD.slice(20,50),ORDER_OLD.slice(12,20),[47,51]);
+const ORDER_B=ORDER_A;
 const plain=t=>t.replace(/ /g,'');
 const SND=[{k:'ā',n:'1성',d:'높고 평평하게 쭉',ex:'妈'},{k:'á',n:'2성',d:'아래에서 위로 ("응?")',ex:'麻'},{k:'ǎ',n:'3성',d:'낮게 깔았다 살짝 올리기',ex:'马'},{k:'à',n:'4성',d:'위에서 뚝 ("야!")',ex:'骂'},
  {k:'ma',n:'경성',d:'표시 없음, 짧고 가볍게',ex:'吗'},{k:'zh ch sh r',n:'혀 말기',d:'혀끝을 입천장 쪽으로 말아서',ex:'是'},{k:'z c s',n:'혀끝 앞',d:'혀끝을 윗니 뒤에 대고',ex:'四'},{k:'j q x',n:'지·치·시',d:'혀를 평평하게',ex:'去'},
@@ -1775,7 +1803,7 @@ function fresh(){return {v:2,lang:LANG.code,day:1,last:null,streak:0,best:0,tick
 function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===2&&o.lang===LANG.code){o.fav=o.fav||{};return o}}}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let S=load();
-const ORDER=(S.order==='B'?ORDER_B:ORDER_A);
+const ORDER=ORDER_A;
 const BASEK=['name','age','job','city','hobby'];
 const filled=k=>!!S.me&&S.me[k]!=null&&S.me[k]!=='';
 function persScene(ri){
@@ -1831,7 +1859,7 @@ function dueItems(excl){const t=todayNum();return Object.entries(S.items).filter
 function dueScenes(){const t=todayNum();return Object.entries(S.sc).filter(([s,v])=>v.due<=t).sort((a,b)=>a[1].due-b[1].due).map(e=>+e[0])}
 const doneScenes=()=>Object.keys(S.sc).map(Number);
 function plan(D){
-  const I=dayInfo(D),units=UDAY[D]||[];
+  const I=dayInfo(D),miss=D===S.day?UNITS.filter(u=>u.day<D&&!u.noq&&!S.items[u.id]).slice(0,3).map(u=>u.id):[],units=[...new Set([...(UDAY[D]||[]),...miss])];
   let fixed=units.reduce((a,id)=>a+(UMAP[id].noq?1:2),0);
   if(I.type==='new')fixed+=3+(I.p*2+2);if(I.type==='final')fixed+=1+SC[I.w].V.length+8;
   const roll={new:5,final:4,mix:8,weekend:10,grad:10}[I.type],reps={new:0,final:0,mix:1,weekend:0,grad:2}[I.type];
@@ -1867,7 +1895,7 @@ function viewHome(){
     <details><summary>설정 · 백업</summary><div class="setting">
       <div class="toggle"><span>느린 발음</span><button class="sw" id="slow" aria-pressed="${S.slow}" aria-label="느린 발음"></button></div>
       <button class="btn ghost" data-act="onb">내 정보 수정</button>
-      ${S.day<=84?`<div class="toggle"><span>여행회화 먼저 하기 (13주차 전까지 변경 가능)</span><button class="sw" id="ordB" aria-pressed="${S.order==='B'}" aria-label="여행회화 먼저"></button></div>`:''}
+      
       <div>진도는 이 앱에만 저장돼요. 가끔 백업 코드를 복사해 메모앱에 두세요.</div>
       <button class="btn ghost" data-act="export">백업 코드 복사</button><textarea id="bk" placeholder="백업 코드를 여기에 붙여넣기"></textarea>
       <button class="btn ghost" data-act="import">붙여넣은 코드로 복원</button><button class="btn ghost" data-act="reset1" id="r1">처음부터 다시</button>
@@ -1922,7 +1950,6 @@ function openOnb(){
     <label>직업<select id="f_job">${opt(ME_JOBS,m.job)}</select></label>
     <label>사는 곳<select id="f_city">${opt(ME_CITIES,m.city)}</select></label>
     <label>취미<select id="f_hobby">${opt(ME_HOBBIES,m.hobby)}</select></label>
-    ${S.day<=84?`<fieldset><legend>진행 순서</legend><label class="rd"><input type="radio" name="ord" value="A" ${S.order!=='B'?'checked':''}> 기초회화 → 관광객 안내 → 여행회화 (추천)</label><label class="rd"><input type="radio" name="ord" value="B" ${S.order==='B'?'checked':''}> 기초회화 → 여행회화 → 관광객 안내 (여행 계획 있음)</label></fieldset>`:''}
     ${ALLSLOTS.length?`<details ${S.onb?'open':''}><summary>더 많은 내 이야기 (선택 · 해당 주가 되면 다시 물어봐요)</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">${ALLSLOTS.map(fieldHTML).join('')}</div></details>`:''}
     <p class="msg" id="onbmsg"></p><button class="btn" data-act="onbsave">저장하고 시작</button>${S.onb?'<button class="linkbtn" data-act="onbclose">닫기</button>':'<button class="linkbtn" data-act="onbskip">건너뛰기 (예시 인물로 시작)</button>'}`;
   $('#onb').hidden=false;
